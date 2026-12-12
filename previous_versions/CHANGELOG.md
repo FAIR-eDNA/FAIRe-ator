@@ -2,6 +2,9 @@
 
 All notable changes to the FAIReator.R will be documented in this file.
 
+### [v1.0.2] - 2026-12-13
+- Date cells (date_mod in projectMetadata, and eventDate and date_ext in sampleMetadata) are formatted as text to prevent Excel from automatically converting ISO 8601 dates into Excel date values. Note that this is not applied to verbatimEventDate, as this term has no date format requirement. 
+
 ### [v1.0.1] - 2025-07-21
 - Updated input file versions: the FAIRe checklist and FULL template have been updated from v1.0 to v1.0.2.
 
