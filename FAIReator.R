@@ -562,6 +562,22 @@ FAIReator = function(req_lev = c('M', 'HR', 'R', 'O'),
     }
   }
 
+  # format date cells to text
+  text_style <- openxlsx::createStyle(numFmt = "@") # Excel text format
+  sheet_df <- readWorkbook(wb, sheet = 'projectMetadata')
+  date_row <- which(sheet_df$term_name == 'mod_date')
+  date_col <- which(colnames(sheet_df) == 'project_level')
+  if (length(assay_name) > 1) {date_col <- date_col: (date_col + length(assay_name))}
+  addStyle(wb, sheet = 'projectMetadata', style = text_style,
+           rows = date_row + 1, cols = date_col, gridExpand = T, stack = T
+           )
+  sheet_df <- readWorkbook(wb, sheet = 'sampleMetadata', colNames = F)
+  term_name_row <- which(sheet_df[,1] == 'samp_name')
+  date_col <- which(sheet_df[term_name_row,] %in% c('eventDate', 'date_ext'))
+  addStyle(wb, sheet = 'sampleMetadata', style = text_style,
+           rows = (term_name_row+1):10000, cols = date_col, gridExpand = T, stack = T
+           )
+
   saveWorkbook(wb, 
                paste0('template_', project_id, '/', project_id, '.xlsx'), 
                overwrite = T)
